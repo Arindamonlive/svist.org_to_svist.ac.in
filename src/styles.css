@@ -1,0 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #172b45;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --navy: #102b50;
+  --blue: #1766ad;
+  --gold: #d9b56d;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
+body { min-height: 100vh; }
+button, a { font: inherit; }
+a { color: inherit; }
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.98) 0%, rgba(247,250,254,.94) 48%, rgba(235,242,250,.95) 100%);
+}
+.ambient { position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+.ambient-one { width: 430px; height: 430px; top: 10%; left: -280px; border: 1px solid rgba(23,102,173,.08); box-shadow: 0 0 0 45px rgba(23,102,173,.018), 0 0 0 90px rgba(23,102,173,.014); }
+.ambient-two { width: 520px; height: 520px; right: -350px; bottom: 0; border: 1px solid rgba(217,181,109,.16); box-shadow: 0 0 0 50px rgba(217,181,109,.025), 0 0 0 100px rgba(217,181,109,.018); }
+
+.topbar {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(16,43,80,.09);
+}
+.brand-lockup { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+.brand-mark {
+  width: 49px; height: 49px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--gold);
+  outline: 1px solid rgba(217,181,109,.28);
+  outline-offset: 3px;
+  background: var(--navy); color: white;
+  font: 800 27px "Manrope", sans-serif;
+}
+.brand-copy { display: flex; flex-direction: column; gap: 4px; }
+.brand-copy strong { font: 800 20px "Manrope", sans-serif; color: var(--navy); letter-spacing: 1.8px; }
+.brand-copy span { color: #65758a; font-size: 8px; font-weight: 700; letter-spacing: .65px; max-width: 300px; line-height: 1.5; }
+.official-label { display: flex; align-items: center; gap: 8px; color: #55718e; font-size: 10px; font-weight: 700; letter-spacing: 1.15px; }
+.official-label svg { color: #36835e; }
+
+.main-content { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 54px 24px 40px; }
+.notice-card {
+  width: min(650px, 100%);
+  background: rgba(255,255,255,.94);
+  border: 1px solid rgba(20,55,91,.09);
+  border-radius: 18px;
+  padding: 38px 52px 35px;
+  box-shadow: 0 22px 70px rgba(20,48,80,.09), 0 3px 10px rgba(20,48,80,.035);
+  text-align: center;
+  animation: appear .65s ease both;
+}
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.card-topline { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 25px; border-bottom: 1px solid #edf1f6; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #36835e; font-size: 9px; font-weight: 800; letter-spacing: 1.15px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #46a477; box-shadow: 0 0 0 4px rgba(70,164,119,.12); }
+.notice-number { color: #a0acba; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.hero-icon { position: relative; width: 70px; height: 70px; margin: 31px auto 19px; display: grid; place-items: center; color: var(--blue); background: #edf4fb; border: 1px solid #e1edf8; border-radius: 22px; }
+.icon-arrow { position: absolute; right: -7px; top: -7px; width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; color: white; background: var(--navy); border: 3px solid white; }
+.overline { margin: 0 0 8px; color: #9a7a3e; font-size: 9px; font-weight: 800; letter-spacing: 2.3px; }
+h1 { margin: 0; color: var(--navy); font: 800 clamp(38px, 6vw, 52px)/1.12 "Manrope", sans-serif; letter-spacing: -2px; }
+h1 span { color: var(--gold); }
+h2 { margin: 13px 0 0; color: #3d536d; font: 700 16px/1.5 "Manrope", sans-serif; }
+.intro { max-width: 490px; margin: 16px auto 24px; color: #718096; font-size: 13px; line-height: 1.85; }
+.destination-panel { display: flex; align-items: center; gap: 13px; text-align: left; padding: 17px 18px; background: #f5f8fc; border: 1px solid #e9eff6; border-radius: 11px; }
+.destination-icon { flex: 0 0 39px; width: 39px; height: 39px; display: grid; place-items: center; border-radius: 10px; background: white; color: var(--blue); box-shadow: 0 2px 7px rgba(20,48,80,.06); }
+.destination-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.destination-text > span { color: #8291a3; font-size: 8px; font-weight: 800; letter-spacing: 1.2px; }
+.destination-text a { width: fit-content; color: var(--blue); font: 800 19px "Manrope", sans-serif; text-decoration: none; }
+.destination-text a:hover { text-decoration: underline; }
+.secure-tag { display: inline-flex; align-items: center; gap: 4px; color: #36835e; font-size: 9px; font-weight: 800; letter-spacing: .4px; }
+.redirect-row { display: flex; align-items: center; gap: 13px; text-align: left; padding: 21px 2px 19px; }
+.timer-ring { flex: 0 0 43px; width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: white; font: 800 18px "Manrope", sans-serif; box-shadow: 0 0 0 5px #eaf0f7; }
+.redirect-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; }
+.redirect-copy strong { color: #314964; font-size: 12px; }
+.redirect-copy span { color: #8996a6; font-size: 10px; }
+.clock-icon { color: #a0adbc; }
+.primary-button { width: 100%; min-height: 51px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 0; border-radius: 8px; color: white; background: var(--blue); cursor: pointer; font-size: 13px; font-weight: 700; box-shadow: 0 7px 17px rgba(23,102,173,.18); transition: background .2s, transform .2s, box-shadow .2s; }
+.primary-button:hover { background: var(--navy); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(16,43,80,.2); }
+.primary-button:focus-visible { outline: 3px solid #9ac5ed; outline-offset: 3px; }
+.small-note { margin: 13px 0 0; color: #a0aab7; font-size: 10px; }
+.below-card { display: flex; align-items: center; gap: 15px; margin-top: 25px; color: #8290a0; font-size: 11px; }
+.below-card strong { color: #52667f; letter-spacing: .7px; }
+.below-line { width: 35px; height: 1px; background: #d9e1ea; }
+.footer { width: min(1120px, calc(100% - 64px)); min-height: 66px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(16,43,80,.09); color: #9aa6b4; font-size: 8px; font-weight: 700; letter-spacing: .9px; }
+.footer a { display: inline-flex; align-items: center; gap: 4px; color: #647b95; text-decoration: none; font-size: 10px; letter-spacing: 0; }
+.footer a:hover { color: var(--blue); }
+
+@media (max-width: 640px) {
+  .topbar { width: calc(100% - 36px); min-height: 82px; }
+  .brand-mark { width: 42px; height: 42px; font-size: 23px; }
+  .brand-copy strong { font-size: 17px; }
+  .brand-copy span { max-width: 205px; font-size: 7px; }
+  .official-label { font-size: 0; gap: 0; }
+  .official-label svg { width: 19px; height: 19px; }
+  .main-content { padding: 35px 15px 30px; }
+  .notice-card { padding: 27px 22px 25px; border-radius: 14px; }
+  .card-topline { padding-bottom: 20px; }
+  .eyebrow { font-size: 8px; letter-spacing: .8px; }
+  .hero-icon { width: 61px; height: 61px; margin-top: 26px; }
+  h1 { letter-spacing: -1.5px; }
+  h2 { font-size: 14px; }
+  .intro { font-size: 12px; line-height: 1.75; }
+  .destination-panel { padding: 14px 12px; gap: 9px; }
+  .destination-text a { font-size: 17px; }
+  .secure-tag { font-size: 8px; }
+  .redirect-copy span { line-height: 1.5; }
+  .footer { width: calc(100% - 36px); font-size: 7px; min-height: 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
